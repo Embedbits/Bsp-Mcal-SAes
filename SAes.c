@@ -202,10 +202,10 @@ static void                 SAes_DmaErrorIsr        ( gpdma_ErrorMaskId_t errMas
 #define SAES_DMA_WAIT_PER_BLOCK_RAW          ( 0x4000u )
 
 /** \brief Gpdma errors reported by the DMA mode */
-#define SAES_DMA_ERROR_MASK                  ( GPDMA_ERROR_TRANSFER      | \
-                                               GPDMA_ERROR_CONFIG_UPDATE | \
-                                               GPDMA_ERROR_CONFIG_ERROR  | \
-                                               GPDMA_ERROR_TRIG_OVERRUN )
+#define SAES_DMA_ERROR_MASK                  ( (gpdma_ErrorMaskId_t)( (uint32_t)GPDMA_ERROR_TRANSFER      | \
+                                                                      (uint32_t)GPDMA_ERROR_CONFIG_UPDATE | \
+                                                                      (uint32_t)GPDMA_ERROR_CONFIG_ERROR  | \
+                                                                      (uint32_t)GPDMA_ERROR_TRIG_OVERRUN    ) )
 
 /** \brief Byte length of the GCM "last block" length field (RM0481, Table 374: 2 x 64-bit) */
 #define SAES_GCM_FINAL_BLOCK_BYTES           ( 16u )

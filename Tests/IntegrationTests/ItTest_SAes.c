@@ -968,13 +968,13 @@ static void ItSAes_Init_ModuleDma( void )
  * \param operation [in]:  Encrypt or decrypt
  * \param mode      [in]:  Chaining mode
  * \param key       [in]:  128-bit software key
- * \param iv        [in]:  16-byte IV / counter block (NULL for ECB)
- * \param aad       [in]:  Additional authenticated data (NULL without AAD)
+ * \param iv        [in]:  16-byte IV / counter block (SAES_NULL_PTR for ECB)
+ * \param aad       [in]:  Additional authenticated data (SAES_NULL_PTR without AAD)
  * \param aadLen    [in]:  Byte length of \p aad
  * \param input     [in]:  Input data
  * \param output    [out]: Output data
  * \param dataLen   [in]:  Byte length of \p input / \p output
- * \param tag       [out]: 16-byte tag buffer (NULL for the modes without a tag)
+ * \param tag       [out]: 16-byte tag buffer (SAES_NULL_PTR for the modes without a tag)
  */
 static void ItSAes_Set_Request( sAes_Request_t * const request,
                                 sAes_Operation_t       operation,
