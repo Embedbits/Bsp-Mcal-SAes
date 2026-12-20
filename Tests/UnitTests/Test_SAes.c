@@ -305,9 +305,9 @@ static utSAes_DmaChannelCfg_t utSAes_DmaCfg[ UT_SAES_DMA_CHANNEL_CNT ];
 static uint32_t               utSAes_DmaInitCnt;
 
 /** Interrupts of the module captured by Gpdma_Init */
-static gpdma_IsrCallback     *utSAes_DmaInIsr;
-static gpdma_IsrCallback     *utSAes_DmaOutIsr;
-static gpdma_IsrErrCallback  *utSAes_DmaErrIsr;
+static gpdma_IsrCallback_t   *utSAes_DmaInIsr;
+static gpdma_IsrCallback_t   *utSAes_DmaOutIsr;
+static gpdma_IsrErrCallback_t  *utSAes_DmaErrIsr;
 
 /** Logs of the block sizes, the addresses, the started and the stopped channels */
 static utSAes_DmaLogItem_t    utSAes_DmaSizeLog[ UT_SAES_DMA_LOG_MAX ];
@@ -386,7 +386,7 @@ void Ut_SAes_Task_NoPendingOperation_ReturnsImmediately( void )
  *
  * \par Expected results
  * - SAES_REQUEST_OK, POLL transfer mode, no callbacks.
- * - NULL pointer: SAES_REQUEST_ERROR.
+ * - SAES_NULL_PTR pointer: SAES_REQUEST_ERROR.
  */
 void Ut_SAes_Get_DefaultConfig_ValidPointer_ReturnsDefaults( void )
 {
